@@ -17,7 +17,7 @@ python co.py
 
 The script can be executed directly within the gem5 environment. You can modify runner.py to specify the target system and workloads for CoCo.
 
-CoTM uses CCTA (https://github.com/ntuliuteam/CCTA) to extract cache-coherence metrics during runtime, which are then incorporated into the task mapping process. Please ensure that CCTA is installed and properly configured before running CoCo.
+CoCo uses CCTA (https://github.com/ntuliuteam/CCTA) to extract runtime cache-coherence metrics and CoTAM (https://github.com/ntuliuteam/CoTAM) to construct a coherence-aware task graph. Both are integrated into CoCo's task mapping process. Please ensure that CCTA and CoTAM are installed and properly configured before running CoCo.
 
 
 #Results
