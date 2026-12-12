@@ -3,7 +3,7 @@
 A coherence-aware co-optimization framework for many-core systems that jointly optimizes task placement and network routing. It captures the interplay between cache coherence behavior and NoC communication through a unified cost model, providing a system-level view of their combined impact on application execution. It combines coherence-guided task mapping (CGTM) with reinforcement-learning-based directional weight routing (RLDWR) to reduce coherence overhead, network congestion, and overall execution cost.
 
 <div align="center">
-  <img src="docs/workflow_updated2" alt="workflow" width="600"/>
+  <img src="docs/workflow_updated2.jpg" alt="workflow" width="600"/>
 </div>
 
 #How to use it
