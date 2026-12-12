@@ -11,11 +11,13 @@ A coherence-aware co-optimization framework for many-core systems that jointly o
 
 CoCo is implemented and executed within the gem5 environment. Therefore, the entire co-optimization directory must be placed under gem5/configs/ before execution.
 
-To run CoTM, navigate to the graph_build directory and execute:
+To run CoCo, navigate to the graph_build directory and execute:
 
-python task_mapping.py
+python co.py
 
-The script can then be executed directly within the gem5 environment. You can modify the system configurations in runner.py to adapt the CoTM to different system configurations.
+The script can be executed directly within the gem5 environment. You can modify runner.py to specify the target system and workloads for CoCo.
+
+CoTM uses CCTA (https://github.com/ntuliuteam/CCTA) to extract cache-coherence metrics during runtime, which are then incorporated into the task mapping process. Please ensure that CCTA is installed and properly configured before running CoCo.
 
 
 #Results
