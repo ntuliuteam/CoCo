@@ -6,13 +6,13 @@ def generate_rcs(num_tasks, num_cores, task_core_mapping, iteration):
     Generates an rcS script for task execution with the specified task-to-core mapping.
     """
 
-    file_path = f"/home/guochu/gem5/parsec_full_system_images/benchmarks/co_optimization/16c/flu/optimized_64_flu_{iteration}.rcS"
+    file_path = f"/home/guochu/gem5/parsec_full_system_images/benchmarks/co_optimization/16c/flu/optimized_16_flu_{iteration}.rcS"
 
     with open(file_path, "w") as f:
         # Write the script line by line
         f.write("#!/bin/sh\n\n")
         f.write(f"# Optimized rcS script for task mapping - Iteration {iteration}\n\n")
-        f.write(f"export IM_CONCURRENCY=64 \n")    
+        f.write(f"export IM_CONCURRENCY=16 \n")    
         f.write("cd /parsec/install/bin\n\n")
         
         # Prepare the system
@@ -22,7 +22,7 @@ def generate_rcs(num_tasks, num_cores, task_core_mapping, iteration):
 
         # Assign tasks to cores using taskset
         for task_id, core in task_core_mapping.items():
-            f.write(f"/sbin/m5 pin {core} ./fluidanimate 64 5 /parsec/install/inputs/fluidanimate/in_300K_part{task_id}.fluid /parsec/install/inputs/fluidanimate/out_part{task_id}.fluid &\n")
+            f.write(f"/sbin/m5 pin {core} ./fluidanimate 16 5 /parsec/install/inputs/fluidanimate/in_300K_part{task_id}.fluid /parsec/install/inputs/fluidanimate/out_part{task_id}.fluid &\n")
 
         # Wait for all tasks to finish
         f.write("\nwait\n\n")
