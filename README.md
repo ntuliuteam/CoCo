@@ -1,15 +1,15 @@
-# CoCo
+# CoCo (coherence-aware co-optimization)
 
-A coherence-aware task mapping framework that infers inter-task dependencies from runtime cache coherence behavior and system-level performance metrics. It leverages the inferred dependencies to guide task placement through a combination of dependency-aware modeling, greedy mapping, and multi-start optimization, iteratively refining task-to-core assignments to reduce coherence overhead and NoC communication costs.
+A coherence-aware co-optimization framework for many-core systems that jointly optimizes task placement and network routing. It captures the interplay between cache coherence behavior and NoC communication through a unified cost model, providing a system-level view of their combined impact on application execution. It combines coherence-guided task mapping (CGTM) with reinforcement-learning-based directional weight routing (RLDWR) to reduce coherence overhead, network congestion, and overall execution cost.
 
 <div align="center">
-  <img src="docs/new_mapping_workflow_2.jpg" alt="workflow" width="600"/>
+  <img src="docs/workflow_updated2" alt="workflow" width="600"/>
 </div>
 
 #How to use it
 -------------------------------------------------------------------------------------------------------------
 
-CoTM is implemented and executed within the gem5 environment. Therefore, the entire task_mapping directory must be placed under gem5/configs/ before execution.
+CoCo is implemented and executed within the gem5 environment. Therefore, the entire co-optimization directory must be placed under gem5/configs/ before execution.
 
 To run CoTM, navigate to the graph_build directory and execute:
 
@@ -32,8 +32,17 @@ Copyright (c) HP-NTU Digital Manufacturing Corporate Lab, Nanyang Technological 
 
 If you find our model helps your research, please consider citing it: 
 
-NA
-
+```bib
+@misc{xiong2026coherencecontrolbridgingmanycore,
+      title={Coherence in Control: Bridging Many-Core Mapping and Routing through Cost Unification}, 
+      author={Guochu Xiong and Xiangzhong Luo and Weichen Liu},
+      year={2026},
+      eprint={2607.19158},
+      archivePrefix={arXiv},
+      primaryClass={cs.DC},
+      url={https://arxiv.org/abs/2607.19158}, 
+}
+```
 Contributors: Guochu Xiong, Xiangzhong Luo and Weichen Liu.
 
 If you have any comments, questions, or suggestions please create an issue on github or contact us via email.
