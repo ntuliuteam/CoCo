@@ -43,8 +43,8 @@ def wait_for_port(host, port, timeout=300):
     print(f"? Port {port} did not open within {timeout} seconds.")
     return False
 
-#def run_gem5_simulation(rcs_script, output_dir="/data/guochu/gem5/3paper/16c/coherence-aware/add_NoC_metrcis/flu"):
-def run_gem5_simulation(rcs_script, best_weights, output_dir="/data/guochu/gem5/5paper/MARCO/64c/flu"):
+
+def run_gem5_simulation(rcs_script, best_weights, output_dir="/data/guochu/gem5/16c"):
     """
     Run the gem5 simulation with the given rcS script.
     
@@ -62,8 +62,8 @@ def run_gem5_simulation(rcs_script, best_weights, output_dir="/data/guochu/gem5/
         f"--kernel=/home/guochu/gem5/parsec_full_system_images/binaries/x86_64-vmlinux-2.6.28.4-smp "
         f"--disk=/home/guochu/gem5/parsec_full_system_images/disks/x86root-parsec.img "
         f"--script={rcs_script} "
-        f"--network=garnet --num-cpus=64 --num-dirs=64 --ruby --num-l2caches=64 "
-        f"--topology=Mesh_westfirst --mesh-rows=8 --link-weight={best_weights} '" 
+        f"--network=garnet --num-cpus=16--num-dirs=16 --ruby --num-l2caches=16 "
+        f"--topology=Mesh_westfirst --mesh-rows=4 --link-weight={best_weights} '" 
     )
 
     print(f"?? Running gem5 with command:\n{os_command}")
@@ -111,17 +111,17 @@ def ICN_env(rcs_script,best_weights):
     sim_process.wait()
 
     # Extract statistics (modify this path as needed)
-    #stats_file = "/data/guochu/gem5/3paper/16c/coherence-aware/add_NoC_metrcis/flu/stats.txt"
-    stats_file = "/data/guochu/gem5/5paper/MARCO/64c/flu/stats.txt"
+   
+    stats_file = "/data/guochu/gem5/16c/stats.txt"
 
     # Wait until the stats file is stable
     while not os.path.exists(stats_file) or not is_file_stable(stats_file):
         print(f"? Waiting for {stats_file} to be stable...")
         time.sleep(30)
-    #output_file = "/data/guochu/gem5/3paper/4c_routing/vips/network_stats.txt"
     
     
-    #dicts = parse_stats(stats_file,num_cores=4)
+    
+    #dicts = parse_stats(stats_file,num_cores=16)
     #write_dicts_to_file(dicts, output_file)
     # After collecting stats, terminate the simulation
     terminate_simulation(sim_process)
